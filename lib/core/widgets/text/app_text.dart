@@ -5,12 +5,12 @@ import 'package:material_ui/material_ui.dart';
 class AppText {
   AppText._();
 
-  static Text headline(String text) => Text(
+  static Text headline(String text, [Color? color]) => Text(
     text,
     style: TextStyle(
       fontSize: 22,
       fontWeight: FontWeight.bold,
-      color: Colors.black,
+      color: color ?? Colors.black,
     ),
   );
 

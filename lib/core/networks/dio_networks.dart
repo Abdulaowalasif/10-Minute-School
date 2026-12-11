@@ -21,10 +21,10 @@ class DioNetworks {
 
   // GET Method
   static Future<Response> get(
-      String endpoint, {
-        Map<String, dynamic>? queryParameters,
-        Map<String, dynamic>? headers,
-      }) async {
+    String endpoint, {
+    Map<String, dynamic>? queryParameters,
+    Map<String, dynamic>? headers,
+  }) async {
     try {
       return await _dio.get(
         endpoint,
@@ -38,11 +38,11 @@ class DioNetworks {
 
   // POST Method
   static Future<Response> post(
-      String endpoint, {
-        dynamic data,
-        Map<String, dynamic>? queryParameters,
-        Map<String, dynamic>? headers,
-      }) async {
+    String endpoint, {
+    dynamic data,
+    Map<String, dynamic>? queryParameters,
+    Map<String, dynamic>? headers,
+  }) async {
     try {
       return await _dio.post(
         endpoint,
@@ -68,13 +68,17 @@ class DioNetworks {
         return Exception('Response timeout');
 
       case DioExceptionType.badResponse:
-        return Exception(
-          error.response?.data?['message'] ??
-              'Server error: ${error.response?.statusCode}',
-        );
+        final responseData = error.response?.data;
+        String message = 'Server error: ${error.response?.statusCode}';
+        if (responseData is Map && responseData.containsKey('message')) {
+          message = responseData['message'].toString();
+        } else if (responseData is String && responseData.isNotEmpty) {
+          message = responseData;
+        }
+        return Exception(message);
 
       case DioExceptionType.connectionError:
-        return Exception('No internet connection');
+        return Exception('No internet connection or server unreachable');
 
       case DioExceptionType.cancel:
         return Exception('Request cancelled');

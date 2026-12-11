@@ -1,4 +1,3 @@
-
 import '../../domain/entities/notice.dart';
 
 class NoticeModel extends Notice {
@@ -15,14 +14,14 @@ class NoticeModel extends Notice {
 
   factory NoticeModel.fromJson(Map<String, dynamic> json) {
     return NoticeModel(
-      id: json['id'] as String,
-      category: json['category'] as String,
-      titleEn: json['title_en'] as String,
-      titleBn: json['title_bn'] as String,
-      bodyEn: json['body_en'] as String,
-      bodyBn: json['body_bn'] as String,
-      publishedAt: json['published_at'] as String,
-      isRead: json['is_read'] as bool,
+      id: json['id']?.toString() ?? '',
+      category: json['category']?.toString() ?? '',
+      titleEn: json['title_en']?.toString() ?? json['titleEn']?.toString() ?? '',
+      titleBn: json['title_bn']?.toString() ?? json['titleBn']?.toString() ?? '',
+      bodyEn: json['body_en']?.toString() ?? json['bodyEn']?.toString() ?? '',
+      bodyBn: json['body_bn']?.toString() ?? json['bodyBn']?.toString() ?? '',
+      publishedAt: json['published_at']?.toString() ?? json['publishedAt']?.toString() ?? '',
+      isRead: json['is_read'] == true || json['isRead'] == true || json['is_read'] == 1,
     );
   }
 }
