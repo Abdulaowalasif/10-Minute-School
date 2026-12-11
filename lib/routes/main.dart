@@ -1,25 +1,20 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:projects/features/NoticeBoard/presentation/screen/notice_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:projects/routes/app_router.dart';
+import 'package:projects/routes/app_routes.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const ProviderScope(child: MyApp()));
 }
 
-class MyApp extends StatefulWidget {
+class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
-  State<MyApp> createState() => _MyAppState();
-}
-
-class _MyAppState extends State<MyApp> {
-  bool isSelected = false;
-
-  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
-      home: const NoticeScreen(),
+      routerConfig: AppRouter.router,
     );
   }
 }
