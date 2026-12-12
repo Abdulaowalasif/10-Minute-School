@@ -1,17 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:projects/core/constants/app_strings.dart';
 import 'package:projects/core/widgets/chip/selectable_chip.dart';
 
-class ListTitleChip extends StatefulWidget {
-  const ListTitleChip({super.key});
+class ListTitleChip extends StatelessWidget {
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
 
-  @override
-  State<ListTitleChip> createState() => _ListTitleChipState();
-}
+  const ListTitleChip({
+    super.key,
+    required this.selectedIndex,
+    required this.onSelected,
+  });
 
-class _ListTitleChipState extends State<ListTitleChip> {
-  final List<String> titles = ["All", "Unread", "Exams", "Classes"];
-
-  int selectedIndex = 0;
+  final List<String> titles = const [
+    AppStrings.ALL,
+    AppStrings.UNREAD,
+    AppStrings.EXAMS,
+    AppStrings.CLASSES,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -27,11 +33,7 @@ class _ListTitleChipState extends State<ListTitleChip> {
               context: context,
               label: titles[index],
               isSelected: selectedIndex == index,
-              onTap: () {
-                setState(() {
-                  selectedIndex = index;
-                });
-              },
+              onTap: () => onSelected(index),
             ),
           );
         },

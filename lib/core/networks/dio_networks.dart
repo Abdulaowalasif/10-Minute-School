@@ -1,10 +1,8 @@
-
 import 'package:dio/dio.dart';
+import 'package:projects/core/constants/app_strings.dart';
 
-class DioNetworks {
-  DioNetworks._();
-
-  static const String baseUrl = 'http://192.168.1.208:3000/';
+abstract final class DioNetworks {
+  static const String baseUrl = AppStrings.BASE_URL;
 
   static final Dio _dio = Dio(
     BaseOptions(
@@ -12,10 +10,7 @@ class DioNetworks {
       connectTimeout: const Duration(seconds: 15),
       receiveTimeout: const Duration(seconds: 15),
       sendTimeout: const Duration(seconds: 15),
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-      },
+      headers: AppStrings.HEADERS,
     ),
   );
 
@@ -59,32 +54,34 @@ class DioNetworks {
   static Exception _handleError(DioException error) {
     switch (error.type) {
       case DioExceptionType.connectionTimeout:
-        return Exception('Connection timeout');
+        return Exception(AppStrings.CONNECTION_TIMEOUT);
 
       case DioExceptionType.sendTimeout:
-        return Exception('Request send timeout');
+        return Exception(AppStrings.REQUEST_TIMEOUT);
 
       case DioExceptionType.receiveTimeout:
-        return Exception('Response timeout');
+        return Exception(AppStrings.RESPONSE_TIMEOUT);
 
       case DioExceptionType.badResponse:
         final responseData = error.response?.data;
-        String message = 'Server error: ${error.response?.statusCode}';
-        if (responseData is Map && responseData.containsKey('message')) {
-          message = responseData['message'].toString();
+        String message =
+            '${AppStrings.SERVER_ERROR} ${error.response?.statusCode}';
+        if (responseData is Map &&
+            responseData.containsKey(AppStrings.MESSAGE)) {
+          message = responseData[AppStrings.MESSAGE].toString();
         } else if (responseData is String && responseData.isNotEmpty) {
           message = responseData;
         }
         return Exception(message);
 
       case DioExceptionType.connectionError:
-        return Exception('No internet connection or server unreachable');
+        return Exception(AppStrings.CONNECTION_ERROR);
 
       case DioExceptionType.cancel:
-        return Exception('Request cancelled');
+        return Exception(AppStrings.REQUEST_CANCEL);
 
       default:
-        return Exception(error.message ?? 'Something went wrong');
+        return Exception(error.message ?? AppStrings.SOMETHING_WENT_WRONG);
     }
   }
 }

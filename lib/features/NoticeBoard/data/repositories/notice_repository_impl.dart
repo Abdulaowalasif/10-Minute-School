@@ -11,4 +11,14 @@ class NoticeRepositoryImpl implements NoticeRepository {
   Future<List<Notice>> getNotices() async {
     return await remoteDataSource.getNotices();
   }
+
+  @override
+  Future<void> markNoticeAsRead(String id) async {
+    await remoteDataSource.markNoticeAsRead(id);
+  }
+
+  @override
+  Future<int> markAllNoticesAsRead() async {
+    return await remoteDataSource.markAllNoticesAsRead();
+  }
 }

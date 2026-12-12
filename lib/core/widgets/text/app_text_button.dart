@@ -15,10 +15,10 @@ class AppTextButton {
       onTap: onTap,
       child: Text(
         title,
-        style: TextStyle(
+        style: GoogleFonts.inter(
           color: AppColors.primaryCyan,
-          fontWeight: FontWeight.bold,
-          fontSize: 18,
+          fontWeight: FontWeight.w600,
+          fontSize: 16,
         ),
       ),
     ),

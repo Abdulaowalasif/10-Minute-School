@@ -19,4 +19,26 @@ class Notice {
     required this.publishedAt,
     required this.isRead,
   });
+
+  Notice copyWith({
+    String? id,
+    String? category,
+    String? titleEn,
+    String? titleBn,
+    String? bodyEn,
+    String? bodyBn,
+    String? publishedAt,
+    bool? isRead,
+  }) {
+    return Notice(
+      id: id ?? this.id,
+      category: category ?? this.category,
+      titleEn: titleEn ?? this.titleEn,
+      titleBn: titleBn ?? this.titleBn,
+      bodyEn: bodyEn ?? this.bodyEn,
+      bodyBn: bodyBn ?? this.bodyBn,
+      publishedAt: publishedAt ?? this.publishedAt,
+      isRead: isRead ?? this.isRead,
+    );
+  }
 }

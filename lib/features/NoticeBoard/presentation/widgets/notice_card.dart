@@ -1,21 +1,41 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:projects/core/colors/app_colors.dart';
+import 'package:projects/core/constants/app_strings.dart';
+import 'package:projects/core/constants/assets.dart';
+import 'package:projects/core/dialogs/app_snackbar.dart';
 import 'package:projects/core/utils/date_formater.dart';
 import 'package:projects/core/widgets/text/app_text.dart';
-import 'package:projects/core/widgets/text/app_text_button.dart';
 import 'package:projects/features/NoticeBoard/domain/entities/notice.dart';
+import 'package:projects/features/NoticeBoard/presentation/providers/notice_provider.dart';
 
-class NoticeCard extends StatefulWidget {
+class NoticeCard extends ConsumerStatefulWidget {
   final Notice notice;
 
   const NoticeCard({super.key, required this.notice});
 
   @override
-  State<NoticeCard> createState() => _NoticeCardState();
+  ConsumerState<NoticeCard> createState() => _NoticeCardState();
 }
 
-class _NoticeCardState extends State<NoticeCard> {
+class _NoticeCardState extends ConsumerState<NoticeCard> {
   bool isExpanded = false;
+
+  void _markAsRead() async {
+    try {
+      await ref
+          .read(noticeNotifierProvider.notifier)
+          .markSingleNoticeAsRead(widget.notice.id);
+    } catch (error) {
+      if (mounted) {
+        AppSnackBar.showSnackBar(
+          context: context,
+          message: error.toString().replaceAll('Exception: ', ''),
+          onTap: _markAsRead,
+        );
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,13 +44,24 @@ class _NoticeCardState extends State<NoticeCard> {
         setState(() {
           isExpanded = !isExpanded;
         });
+        if (!widget.notice.isRead) {
+          _markAsRead();
+        }
       },
       child: Container(
         padding: const EdgeInsets.all(12),
         margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
         decoration: BoxDecoration(
+          color: widget.notice.isRead
+              ? Colors.transparent
+              : AppColors.primaryCyan.withAlpha(25),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(width: 1, color: Colors.grey),
+          border: Border.all(
+            width: 1,
+            color: widget.notice.isRead
+                ? Colors.grey
+                : AppColors.primaryCyan.withAlpha(100),
+          ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,7 +69,6 @@ class _NoticeCardState extends State<NoticeCard> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                // Leading icon with rounded background
                 Container(
                   height: 48,
                   width: 48,
@@ -48,9 +78,9 @@ class _NoticeCardState extends State<NoticeCard> {
                   ),
                   alignment: Alignment.center,
                   child: Image.asset(
-                    widget.notice.category == "exams"
-                        ? "assets/icons/alert.png"
-                        : "assets/icons/recording.png",
+                    widget.notice.category == AppStrings.EXAMS.toLowerCase()
+                        ? Assets.ALERT
+                        : Assets.RECORDING,
                     height: 26,
                     width: 26,
                   ),
@@ -62,7 +92,7 @@ class _NoticeCardState extends State<NoticeCard> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      AppText.headline(widget.notice.titleEn),
+                      AppText.cardTitle(widget.notice.titleEn),
                       const SizedBox(height: 6),
                       Row(
                         children: [
@@ -85,8 +115,13 @@ class _NoticeCardState extends State<NoticeCard> {
                     ],
                   ),
                 ),
-                if (!isExpanded)
-                  AppTextButton.appTextButton(onTap: () {}, title: 'New'),
+                if (!widget.notice.isRead)
+                  AppText.customText(
+                    AppStrings.NEW,
+                    16,
+                    AppColors.primaryCyan,
+                    FontWeight.w700,
+                  ),
               ],
             ),
 

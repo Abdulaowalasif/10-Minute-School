@@ -1,3 +1,5 @@
+import 'package:projects/core/constants/app_strings.dart';
+
 String formatPublishedTime(String publishedAt) {
   try {
     final timeParts = publishedAt.split(':');
@@ -17,19 +19,19 @@ String formatPublishedTime(String publishedAt) {
 
     final difference = now.difference(publishedDate);
 
-    if (difference.isNegative) return 'Just now';
+    if (difference.isNegative) return AppStrings.JUST_NOW;
 
-    if (difference.inSeconds < 60) return 'Just now';
+    if (difference.inSeconds < 60) return AppStrings.JUST_NOW;
 
     if (difference.inMinutes < 60) {
-      return '${difference.inMinutes} minutes ago';
+      return '${difference.inMinutes} ${AppStrings.MINUTES_AGO}';
     }
 
     if (difference.inHours < 24) {
-      return '${difference.inHours} hours ago';
+      return '${difference.inHours} ${AppStrings.HOURS_AGO}';
     }
 
-    return 'Today';
+    return AppStrings.TODAY;
   } catch (e) {
     return '';
   }

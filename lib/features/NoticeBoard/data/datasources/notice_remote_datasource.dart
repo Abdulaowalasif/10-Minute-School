@@ -29,4 +29,15 @@ class NoticeRemoteDataSource {
       );
     }).toList();
   }
+
+  Future<void> markNoticeAsRead(String id) async {
+    await DioNetworks.post('/notices/$id/read');
+  }
+
+  Future<int> markAllNoticesAsRead() async {
+    final response = await DioNetworks.post('/notices/read-all');
+
+    return (response.data['updated'] as num).toInt();
+  }
+
 }
